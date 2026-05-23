@@ -1,3 +1,12 @@
+---
+title: Stremio AI Search
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7000
+pinned: false
+---
+
 <p align="center"><b>Note: This Repository is no longer maintained</center></b></p>
 <div align="center">
   <img src="public/logo.png" alt="AI Search" width="120" height="120" style="background: #2a2a2a; border-radius: 20px; padding: 20px;"/>

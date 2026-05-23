@@ -3102,14 +3102,12 @@ const catalogHandler = async function (args, req) {
         });
 
         if (selectedRecommendations.length === 0) {
-          logger.error("AI returned no valid recommendations", { 
+          logger.info("No recommendations for catalog type; returning empty catalog", {
             query: searchQuery, 
             type: type,
             model: geminiModel,
-            responseText: text
           });
-          const errorMeta = createErrorMeta('No Results Found', 'The AI could not find any recommendations for your query. Please try rephrasing your search.');
-          return { metas: [errorMeta] };
+          return { metas: [] };
         }
 
         const metaPromises = selectedRecommendations.map((item) =>
@@ -3157,9 +3155,8 @@ const catalogHandler = async function (args, req) {
         }
 
         if (finalMetas.length === 0) {
-            logger.error("No results found for query (from cache)", { query: searchQuery, type: type });
-            const errorMeta = createErrorMeta('No Results Found', 'The AI could not find any recommendations for your query. Please try rephrasing your search.');
-            return { metas: [errorMeta] };
+            logger.info("No converted results for catalog type (from cache); returning empty catalog", { query: searchQuery, type: type });
+            return { metas: [] };
         }
 
         // Increment counter for successful cached results
@@ -3865,9 +3862,8 @@ const catalogHandler = async function (args, req) {
       }
 
       if (finalMetas.length === 0) {
-          logger.error("No results found for query (from live API call)", { query: searchQuery, type: type });
-          const errorMeta = createErrorMeta('No Results Found', 'The AI could not find any recommendations for your query. Please try rephrasing your search.');
-          return { metas: [errorMeta] };
+          logger.info("No converted results for catalog type (from live API call); returning empty catalog", { query: searchQuery, type: type });
+          return { metas: [] };
       }
 
       // Only increment the counter if we're returning non-empty results
